@@ -26,6 +26,7 @@ Usage:  python make_supplement_chromosome.py
 import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib as mpl
+from figdata import dump_figure_data
 
 mpl.rcParams.update({
     'font.family': 'serif', 'font.size': 9, 'axes.labelsize': 10,
@@ -146,6 +147,7 @@ def make_figure():
                edgecolor='0.8', handlelength=1.6, fontsize=6.3)
 
     fig.tight_layout(w_pad=2.0)
+    dump_figure_data(fig, 'fig_S2')
     fig.savefig('supplement_chromosome.pdf')
     plt.close(fig)
     print('Figure S2 (reversible vs categorical de-Darwinization) done.')

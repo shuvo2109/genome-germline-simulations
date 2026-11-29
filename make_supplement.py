@@ -7,7 +7,7 @@ Explores how equilibrium fitness depends on:
   C: protocell population size M
   D: ribozyme copy number n
 
-Each panel shows equilibrium fitness (averaged over generations 400-500)
+Each panel shows equilibrium fitness (averaged over generations 200-300)
 as a function of network complexity k, for several values of the
 focal parameter, comparing pre-genome (orange) and post-genome (blue).
 
@@ -18,6 +18,7 @@ Usage:
 import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib as mpl
+from figdata import dump_figure_data
 
 # ── Global style (matches main figures) ──────────────────────────
 mpl.rcParams.update({
@@ -265,6 +266,7 @@ def make_supplement():
     ax_d.set_title('D', loc='left', fontweight='bold', pad=6)
 
     fig.tight_layout(h_pad=2.0, w_pad=2.0)
+    dump_figure_data(fig, 'fig_S1')
     fig.savefig('supplement_sensitivity.pdf')
     plt.close(fig)
     print("Supplement figure (sensitivity analysis) done.")
