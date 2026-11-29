@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: If you use this code, please cite the paper and this archived release.
+title: 'Simulation code for De-Darwinizing the catalytic workforce: the genome as the original germ line'
+type: software
+version: 1.0.0
+# Set to the day you publish the GitHub release.
+date-released: 2026-11-29
+license: MIT
+repository-code: 'https://github.com/shuvo2109/genome-germline-simulations'
+abstract: >-
+  Stochastic and analytical models of protocells in which a fraction h of new
+  catalysts is copied from existing catalysts and the rest is read out of a
+  genome, used to study complexity ceilings, invasion of read-out lineages,
+  and reversible versus irreversible de-Darwinization.
+keywords:
+  - origin of life
+  - RNA world
+  - multilevel selection
+  - major evolutionary transitions
+authors:
+  - family-names: Shuvo
+    given-names: Md Fahimur Rahman
+    affiliation: 'Department of Electrical and Computer Engineering, University of Florida, Gainesville, FL, USA'
+    # orcid: 'https://orcid.org/XXXX-XXXX-XXXX-XXXX'
+  - family-names: Burnetti
+    given-names: Anthony J.
+    affiliation: 'School of Biological Sciences, Georgia Institute of Technology, Atlanta, GA, USA'
+    # orcid: 'https://orcid.org/XXXX-XXXX-XXXX-XXXX'
+  - family-names: Ratcliff
+    given-names: William C.
+    affiliation: 'School of Biological Sciences, Georgia Institute of Technology, Atlanta, GA, USA'
+    # orcid: 'https://orcid.org/XXXX-XXXX-XXXX-XXXX'
