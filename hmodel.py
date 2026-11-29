@@ -9,7 +9,7 @@ class Par:
 
 
 def templated_round(x, mu, s):
-    """original paper's per-round update for COPIED catalysts: mutation (functional->dud), then cheater advantage s."""
+    """Per-round update for COPIED catalysts (the pre-genome model): mutation (functional -> non-functional), then cheater advantage s."""
     x = x * (1 - mu)
     return x / (x + (1 - x) * (1 + s))
 
@@ -27,7 +27,7 @@ def within_cell(x, g, hv, p, rng):
 
 
 def fitness(x, hv, c=0.0):
-    """Protocell fitness = prod_i x_i  (original paper's multiplicative form) times a fixed cost c*(1-h) of germ-line machinery."""
+    """Protocell fitness = prod_i x_i (the multiplicative form used in Fig. 3) times a cost factor [1 - c(1-h)] for the read-out machinery."""
     return np.prod(x, axis=1) * (1 - c * (1 - hv))
 
 
@@ -46,7 +46,7 @@ def simulate(h, k, p, seed, c=0.0, p_up=0.0, h_up=1.0, return_h=False):
     """
     Population of p.M protocells over p.G generations. Returns mean fitness per generation.
     h may be a scalar or an (M,) vector.  p_up>0 adds heritable UPWARD mutation of h (a transcript becomes
-    replicable), per-gene prob p_up -> per-cell prob 1-(1-p_up)^k, h jumps to h_up. p_up reproduces original paper's Fig. S2.
+    replicable), per-gene prob p_up -> per-cell prob 1-(1-p_up)^k, h jumps to h_up. p_up > 0 reproduces the transcribed-ribozyme chromosome model of Fig. S2.
     """
     rng = np.random.default_rng(seed)
     M = p.M

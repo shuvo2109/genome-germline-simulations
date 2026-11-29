@@ -1,7 +1,5 @@
 """
-Generate new figure (Fig 5) for complexity ceiling, invasion fitness, critical complexity k_hat and evolutionarily
-stable h_ESS, and ratchet condition for adding a catalyst
-evolutionarily stable templating fraction h_ESS(k).
+Generate Fig. 5: complexity ceiling, invasion fitness, critical complexity k_hat, evolutionarily stable templating fraction h_ESS(k), and the minimum benefit required to retain an additional catalyst.
 
 Figure 5 : Ceiling and invasion. (3 panels).
   - A: Complexity ceiling for a viability threshold
@@ -16,6 +14,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from scipy.optimize import minimize_scalar
 import hmodel as H
+from figdata import dump_figure_data
 
 
 # Parameters
@@ -119,7 +118,7 @@ if print_results:
     print(f"{'h_res -> h_inv':>16} {'k':>5} {'simulation':>18} {'analytic':>10} {'k_hat':>9}")
 
     for h_res, h_inv in [(0.8, 0.7), (0.5, 0.4), (0.2, 0.1), (0.9, 0.8), (0.95, 0.9)]:
-        for k in [20, 50]:
+        for k in [10, 20, 50]:
             sims = [
                 invasion_sim(h_res, h_inv, k, c0, seed=r + 3 * k)
                 for r in range(3)
@@ -127,10 +126,15 @@ if print_results:
 
             analytic = H.Wstar(h_inv, k, p, c0) / H.Wstar(h_res, k, p, c0) - 1
             kh = H.k_hat(h_res, h_inv, c0, p)
+            
+            if np.all(np.isnan(sims)):          # resident or invader too rare to measure (population collapsed)
+                sim_text = f"{'collapsed':>18}"
+            else:
+                sim_text = f"{np.nanmean(sims):+8.4f} ± {np.nanstd(sims):.4f}"
 
             print(
-                f"  {h_res:.1f} -> {h_inv:.1f} {k:5d}"
-                f" {np.nanmean(sims):+8.4f} ± {np.nanstd(sims):.4f}"
+                f"  {h_res:.2f} -> {h_inv:.2f} {k:5d}"
+                f" {sim_txt}"
                 f" {analytic:+10.4f} {kh:9.2f}"
             )
 
@@ -190,13 +194,13 @@ if print_results:
     print("\nD. Catalyst retention: b > exp(load(h)) - 1")
 
     W1 = np.mean([
-        H.simulate(1.0, 1, p_eq, 500 + r)[300:].mean()
-        for r in range(3)
+        H.simulate(1.0, 1, p, 1000 + r + 1 * 100)[400:].mean()  # Same recipe as Fig. 3D (k = 1, h = 1): 500 generations, equilibrium = generations 400-500, 5 replicates
+        for r in range(5)
     ])
 
     load_sim = -np.log(W1)
 
-    print(f"  h = 1.0 (simulation): load = {load_sim:.3f}, b_min = {minimum_benefit(load_sim):.2f}")
+    print(f"  h = 1.0 (simulation): W = {W1:.3f}, load = {load_sim:.3f}, b_min = {minimum_benefit(load_sim):.3f}")
 
     for h in [0.9, 0.5, 0.0]:
         load = H.load(h, p)
@@ -271,5 +275,6 @@ ax[2].set(
 ax[2].legend(frameon=False, fontsize=7)
 
 fig.tight_layout()
+dump_figure_data(fig, 'fig5')
 fig.savefig("fig_h_kstar_invasion.pdf")
 print("\nSaved fig_h_kstar_invasion.pdf")

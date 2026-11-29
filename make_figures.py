@@ -1,8 +1,8 @@
 """
 Generate all figures for "The genome as germ line" paper.
 
-Figure 1 (figure1.pdf): The coordination problem (binomial partitioning).
-Figure 3 (figure2_merged.pdf): De-Darwinization and multilevel selection (4 panels).
+Fig. 2 (figure1.pdf): The coordination problem (binomial partitioning).
+Fig. 3 (figure2_merged.pdf): De-Darwinization and multilevel selection (4 panels).
   - A: Schematic fitness decay (pre-genome) vs. constant fitness (post-genome).
        Uses a rescaled effective decay rate for visualization; the unscaled
        parameters drive pre-genome fitness to zero within a few generations,
@@ -11,7 +11,7 @@ Figure 3 (figure2_merged.pdf): De-Darwinization and multilevel selection (4 pane
   - C: Stochastic simulation with between-protocell selection, trajectories at k=10,20,50.
   - D: Equilibrium fitness vs. k for both architectures.
 
-Note: Figure 1 in the paper (overview_figure.jpg) is created separately.
+Note: Fig. 1 of the paper (Overview_Figure.pdf) is drawn separately and is not produced by this code.
 
 Usage:
     python make_figures.py
@@ -21,6 +21,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib as mpl
 import hmodel as H
+from figdata import dump_figure_data
 
 # ── Global style ──────────────────────────────────────────────────
 mpl.rcParams.update({
@@ -197,6 +198,7 @@ def make_figure1():
                 edgecolor='0.8', handlelength=1.5)
 
     fig.tight_layout()
+    dump_figure_data(fig, 'fig2')
     fig.savefig('figure1.pdf')
     plt.close(fig)
     print("Figure 1 (coordination problem) done.")
@@ -276,12 +278,12 @@ def make_figure3():
     for k_val in [10, 20, 50]:
         pre_runs = np.array([
             simulate_pregenome(M, k_val, n, mu, s, tau, G,
-                               42 + r + k_val * 100)
+                               42 + r + k_val * 100)  # Alternate use: H.simulate from hmodel.py
             for r in range(n_reps)
         ])
         post_runs = np.array([
             simulate_postgenome(M, k_val, U, mu_t, G,
-                                42 + r + k_val * 100 + 5000)
+                                42 + r + k_val * 100 + 5000)  # Alternate use: H.simulate from hmodel.py
             for r in range(n_reps)
         ])
         ax_c.plot(np.arange(G), pre_runs.mean(0),
@@ -363,6 +365,7 @@ def make_figure3():
     ax_d.set_title('D', loc='left', fontweight='bold', pad=6)
 
     fig.tight_layout(h_pad=2.0, w_pad=2.0)
+    dump_figure_data(fig, 'fig3')
     fig.savefig('figure2_merged.pdf')
     plt.close(fig)
     print("Figure 3 (de-Darwinization + multilevel selection) done.")

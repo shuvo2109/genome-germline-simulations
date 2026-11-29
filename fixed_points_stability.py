@@ -14,6 +14,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from scipy.integrate import solve_ivp
 from scipy.optimize import fsolve
+from figdata import dump_figure_data
 
 # Parameters 
 mu = 0.005  # mu, s, mu_t from original simulations
@@ -81,6 +82,7 @@ if print_results:
 # B.  Full (C, D, E) system: fixed points + Jacobian eigenvalues, three versions of the germ channel
 # =========================================================================================
 def rhs(y, h, g=1.0, share=True, kap=0.0):
+    """k = 1 exploration, not used in the paper"""
     C, D, E = y
     N = C + D
     f = phi(E)
@@ -243,8 +245,9 @@ kf_plot, kode_plot = [], []
 
 for h in hs_plot:
     xs, xc, kf, kode = complexity_ceiling(h)
-
-    print(f"{h:6.2f} {xs:8.4f} {xc:10.5f} {kf:12.2f} {kode:9d}")
+    
+    if print_results:
+        print(f"{h:6.2f} {xs:8.4f} {xc:10.5f} {kf:12.2f} {kode:9d}")
 
     kf_plot.append(kf)
     kode_plot.append(kode)
@@ -283,5 +286,6 @@ ax[1].set(
 ax[1].legend(frameon=False, fontsize=7)
 
 fig.tight_layout()
+dump_figure_data(fig, 'fig4')
 fig.savefig("fig_h_fixed_points.pdf")
 print("\nSaved fig_h_fixed_points.pdf")
